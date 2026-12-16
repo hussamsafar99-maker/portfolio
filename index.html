@@ -1,16 +1,17 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hussam Safar — AI Video Editor</title>
-<meta name="description" content="AI video editor, podcast producer and AI business developer working with brands in the UAE.">
+<title>Hussam Safar | AI Content Creator &amp; Video Editor, UAE</title>
+<meta name="description" content="AI video editing, product photography, brand identities and menus. Portfolio of reels, designs and tools for restaurants and trading brands in the UAE.">
 <meta name="theme-color" content="#0d1230">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Hussam Safar — AI Video Editor">
-<meta property="og:description" content="Reels, ads, podcasts, food photography and AI tools for brands in the UAE.">
+<meta property="og:title" content="Hussam Safar | AI Content Creator &amp; Video Editor">
+<meta property="og:description" content="Reels, ads, brand identities and menus made with AI. UAE.">
 <meta property="og:url" content="https://hussamsafar99-maker.github.io/portfolio/">
-<meta property="og:image" content="https://hussamsafar99-maker.github.io/portfolio/media/og.jpg">
+<meta property="og:image" content="https://hussamsafar99-maker.github.io/portfolio/media/og-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230d1230'/><text x='32' y='42' font-family='Georgia' font-size='28' font-weight='700' text-anchor='middle' fill='%23ff8a3d'>HS</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -189,6 +190,7 @@ html[dir=rtl] #fab{right:auto;left:16px}
 .x:hover{border-color:var(--gold)}
 .chips{display:flex;gap:8px;padding:10px 22px;overflow-x:auto;flex:none}
 .chips:empty{display:none}
+#more{grid-column:1/-1;justify-self:center;margin-top:14px;cursor:pointer;border:0}#sr{border:0;cursor:pointer;font:inherit;font-weight:700}
 .chips button{white-space:nowrap}
 .chips button.on{background:var(--gold);border-color:var(--gold);color:#0d1230}
 .ovb{overflow-y:auto;overscroll-behavior:contain;padding:12px 22px 40px;flex:1}
@@ -241,6 +243,8 @@ html[dir=rtl] #fab{right:auto;left:16px}
 #prog{position:fixed;top:0;left:0;height:3px;width:100%;z-index:45;background:linear-gradient(90deg,#ff8a3d,#6e56ff);transform:scaleX(0);transform-origin:left}
 html[dir=rtl] #prog{transform-origin:right}
 h1 b,h1 .l{display:inline-block;font-weight:inherit}
+/* the Latin name is split into letter boxes, so RTL pages must not reorder them */
+h1{direction:ltr}[dir=rtl] h1{text-align:right}
 h1 .l{animation:drop .75s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i)*55ms)}
 @keyframes drop{from{opacity:0;transform:translateY(-.7em) rotate(-14deg)}}
 .hero .wrap>div:first-child>*:not(h1){animation:up .7s ease both}
@@ -283,7 +287,7 @@ h1 .l{animation:drop .75s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(va
   <h1 data-i="h1"></h1>
   <div class="role" data-i="role"></div>
   <p class="bio" id="bio"></p>
-  <div class="btns"><a class="btn g" href="#work" data-i="b_view"></a><a class="btn w wa" id="hwa" target="_blank" rel="noopener"></a></div>
+  <div class="btns"><button class="btn g" id="sr" data-i="b_reel"></button><a class="btn" href="#work" data-i="b_view"></a><a class="btn w wa" id="hwa" target="_blank" rel="noopener"></a></div>
   <div class="stats" id="stats"></div>
  </div>
  <div class="stage" id="stage">
@@ -346,6 +350,8 @@ const PROFILE = {
   instagram: "",   /* add your Instagram URL to show the button, e.g. https://instagram.com/xxx */
   whatsapp: "https://wa.me/971504639290",
   email: "mailto:hussamsafar99@gmail.com",
+  linkedin: "https://www.linkedin.com/in/hussam-safar/",
+  cv: "Hussam_Safar_CV.pdf",
   handle: ""
 };
 /* every text is a pair: [English, Arabic] */
@@ -539,22 +545,22 @@ const STEPS = [["01",["Idea","الفكرة"],["We clarify your goal, your audien
 /* ====== page texts ====== */
 const UI={
  en:{n_work:"Work",n_clients:"Clients",n_services:"Services",n_biz:"AI Tools",n_contact:"Contact",whatsapp:"WhatsApp",lang:"عربي",
-  avail:"Available for new projects · UAE",hi:"Hey, I'm Hussam 👋",h1:"Hussam <i>Safar</i>",role:"AI Video Editor & AI Business Developer",b_view:"See my work",sound:"▶ Watch with sound",
+  avail:"Open to full-time AI content & video roles in the UAE · Freelance welcome",hi:"Hey, I'm Hussam 👋",h1:"Hussam <i>Safar</i>",role:"AI Content Creator · AI Video Editor · Brand & Menu Designer",b_view:"See my work",b_reel:"▶ Showreel · 30s",more:"Show all",sound:"▶ Watch with sound",
   s1:"Videos",s2:"Designs & photos",s3:"Brands managed",s4:"Live AI products",
   e_work:"Portfolio",h_work:"My work <i>at a glance</i>",p_work:"A short look at each thing I do. Tap any item to open it, or view the full set.",all:"View all",
   e_clients:"Clients",h_clients:"Accounts I run <i>end to end</i>",p_clients:"Filming, design, editing, copywriting and publishing, all done by me.",followers:"Followers",posts:"Posts",insta:"Instagram",theirwork:"Their work",note_fol:"Follower counts as of 18 November 2026.",
   e_services:"Services",h_services:"What I <i>offer</i>",
   e_biz:"AI business developer",h_biz:"Tools I <i>built</i>",p_biz:"I find what slows a business down, then design and build the fix with AI.",wake:"Free hosting: the first opening can take up to a minute.",
-  h_contact:"Let's build something <i>great</i>",p_contact:"Send me your idea and I'll come back with a plan and a quote.",email:"Email me",copy:"Copy email",copied:"Email copied ✓",
+  h_contact:"Let's build something <i>great</i>",p_contact:"Send me your idea and I'll come back with a plan and a quote.",email:"Email me",linkedin:"LinkedIn",cv:"Download CV",copy:"Copy email",copied:"Email copied ✓",
   hello:"Hi Hussam, I saw your portfolio and I'd like to talk about a project.",all_f:"All",videos:"videos",designs:"designs",photos:"photos",clips:"clips",items:"items"},
  ar:{n_work:"الأعمال",n_clients:"العملاء",n_services:"الخدمات",n_biz:"أدواتي",n_contact:"تواصل",whatsapp:"واتساب",lang:"EN",
-  avail:"متاح لمشاريع جديدة · الإمارات",hi:"أهلاً، أنا حسام 👋",h1:"Hussam <i>Safar</i>",role:"محرّر فيديو ومطوّر أعمال بالذكاء الاصطناعي",b_view:"شاهد أعمالي",sound:"▶ شاهد بالصوت",
+  avail:"متاح لوظائف دوام كامل بالذكاء الاصطناعي في الإمارات · وللمشاريع الحرة",hi:"أهلاً، أنا حسام 👋",h1:"Hussam <i>Safar</i>",role:"صانع محتوى ومحرر فيديو بالذكاء الاصطناعي · مصمم هوية ومنيوهات",b_reel:"▶ الفيديو التعريفي · 30 ثانية",more:"شوف الكل",b_view:"شاهد أعمالي",sound:"▶ شاهد بالصوت",
   s1:"فيديو",s2:"تصميم وصورة",s3:"علامات أديرها",s4:"منتجات ذكية شغّالة",
   e_work:"معرض الأعمال",h_work:"أعمالي <i>باختصار</i>",p_work:"نبذة عن كل نوع من شغلي. اضغط على أي عمل لفتحه، أو شاهد المجموعة كاملة.",all:"عرض الكل",
   e_clients:"العملاء",h_clients:"حسابات أديرها <i>من الألف إلى الياء</i>",p_clients:"التصوير والتصميم والمونتاج وكتابة المحتوى والنشر، كلها بنفسي.",followers:"متابع",posts:"منشور",insta:"إنستغرام",theirwork:"أعمالهم",note_fol:"أعداد المتابعين بتاريخ 18 نوفمبر 2026.",
   e_services:"الخدمات",h_services:"ماذا <i>أقدّم</i>",
   e_biz:"مطوّر أعمال بالذكاء الاصطناعي",h_biz:"أدوات <i>بنيتها</i>",p_biz:"أجد ما يبطّئ العمل، ثم أصمّم الحل وأبنيه بالذكاء الاصطناعي.",wake:"الاستضافة مجانية: أول فتح قد يستغرق دقيقة.",
-  h_contact:"لنصنع شيئاً <i>مميزاً</i>",p_contact:"أرسل لي فكرتك وأعود إليك بخطة وعرض سعر.",email:"راسلني بالبريد",copy:"انسخ البريد",copied:"تم نسخ البريد ✓",
+  h_contact:"لنصنع شيئاً <i>مميزاً</i>",p_contact:"أرسل لي فكرتك وأعود إليك بخطة وعرض سعر.",email:"راسلني بالبريد",linkedin:"لينكدإن",cv:"حمّل السيرة الذاتية",copy:"انسخ البريد",copied:"تم نسخ البريد ✓",
   hello:"مرحباً حسام، شفت معرض أعمالك وحابب نحكي عن مشروع.",all_f:"الكل",videos:"فيديو",designs:"تصميم",photos:"صورة",clips:"مقطع",items:"عمل"}
 };
 /* ========================= */
@@ -607,7 +613,7 @@ function build(){
  $('#projs').innerHTML=BIZ.map(b=>`<div class="proj"><div class="top"><span>${b.ic}</span><span class="live">● ${b.status}</span></div><h3>${tr(b.title)}</h3><p>${tr(b.problem)}</p><p>${tr(b.desc)}</p><ul>${b.feats.map(f=>`<li>${tr(f)}</li>`).join('')}</ul><a class="btn" href="${b.link}" target="_blank" rel="noopener">${tr(b.linkText)} ↗</a><small>${U('wake')}</small></div>`).join('');
  const wa=PROFILE.whatsapp+'?text='+encodeURIComponent(U('hello')),mail=PROFILE.email.replace('mailto:','');
  $('#hwa').innerHTML=ICON_WA+U('whatsapp');$('#fab').innerHTML=ICON_WA;
- $('#links').innerHTML=`<a class="btn w wa" target="_blank" rel="noopener">${ICON_WA}${U('whatsapp')}</a><a class="btn g" href="${PROFILE.email}">${U('email')}</a><button class="btn" id="copy">${U('copy')}</button>${PROFILE.instagram?`<a class="btn" href="${PROFILE.instagram}" target="_blank" rel="noopener">${U('insta')}</a>`:''}`;
+ $('#links').innerHTML=`<a class="btn w wa" target="_blank" rel="noopener">${ICON_WA}${U('whatsapp')}</a><a class="btn g" href="${PROFILE.email}">${U('email')}</a><a class="btn" href="${PROFILE.linkedin}" target="_blank" rel="noopener">${U('linkedin')}</a><a class="btn" href="${PROFILE.cv}" download>${U('cv')}</a><button class="btn" id="copy">${U('copy')}</button>${PROFILE.instagram?`<a class="btn" href="${PROFILE.instagram}" target="_blank" rel="noopener">${U('insta')}</a>`:''}`;
  $$('.wa').forEach(a=>a.href=wa);
  $('#mail').textContent=mail+'  ·  +'+PROFILE.whatsapp.split('/').pop();
  $('#foot').textContent='© '+new Date().getFullYear()+' '+PROFILE.name;
@@ -621,15 +627,18 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 
 /* ---- gallery + viewer (the browser / phone Back button closes them) ---- */
 let G=null,VW=null,shown=[],depth=0,opener=[];
+/* a gallery opens on the strongest 12; these come first (file names), the rest sit behind "show all" */
+const FEAT=['fp_price', 'md33', 'st_chk-mandi', 'md_grill', 'md22', 'st_dune-mandi', 'as_spanish', 'md28', 'st_fire-mixed-grill', 'md_monalisa', 'ex_sheeba', 'st_mp-hamsa', 'ex_motion149', 'md46', 'st_app-hummus-beef', 'fp_union_night', '8', 'st_brk-salta', 'as_signing', '23', 'st_salad-fattoush', 'md_eat', 'ex149', 'st_sweet-kunafa-nutella', 'as_batches', 'md20', 'st_juice-pomegranate', 'fp_motion', 'md47', 'st_local-madfoon', 'md_union_draw', '13', 'st_fire-salmon', 'as_motion', 'mp52'],TOP=12;
+const rank=x=>{const i=FEAT.indexOf(x.src.split('/').pop().replace(/\.\w+$/,''));return i<0?999:i};
 function lock(){const o=!!$('.ov.on');document.body.classList.toggle('lock',o);$('#fab').classList.toggle('off',o);syncHero()}
 function push(){opener.push(document.activeElement);depth++;history.pushState({d:depth},'')}
-function openGal(title,list,sq){push();G={list,sq,f:''};$('#gal').classList.add('on');$('#gt').textContent=title;chips();grid();lock();$('#gal .x').focus()}
+function openGal(title,list,sq){push();G={list:list.map((x,i)=>[x,i]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(a=>a[0]),sq,f:''};$('#gal').classList.add('on');$('#gt').textContent=title;chips();grid();lock();$('#gal .x').focus()}
 function chips(){const fs=[...new Set(G.list.map(x=>x.f).filter(Boolean))];
  $('#chips').innerHTML=fs.length>1?['',...fs].map(f=>`<button class="pill ${f===G.f?'on':''}" data-f="${f}">${f?catL(f):U('all_f')}</button>`).join(''):''}
-function grid(){shown=G.list.filter(x=>!G.f||x.f===G.f);$('#gn').textContent=shown.length+' '+U('items');
+function grid(){const full=G.list.filter(x=>!G.f||x.f===G.f);shown=G.all||full.length<=TOP+2?full:full.slice(0,TOP);$('#gn').textContent=full.length+' '+U('items');
  $('#grid').className='grid'+(G.sq?' sq':'');
- $('#grid').innerHTML=shown.map((x,i)=>`<button class="it ${x.wide?'wide':''}" data-n="${i}"><span class="tile ${x.type==='video'?'v':''}"><img src="${x.wide?x.src:thumb(x.poster)}" alt="" loading="lazy" decoding="async"></span><small>${subL(x)}</small><strong>${tr(x.title)}</strong></button>`).join('');
- $('#gb').scrollTop=0;
+ $('#grid').innerHTML=shown.map((x,i)=>`<button class="it ${x.wide?'wide':''}" data-n="${i}"><span class="tile ${x.type==='video'?'v':''}"><img src="${x.wide?x.src:thumb(x.poster)}" alt="" loading="lazy" decoding="async"></span><small>${subL(x)}</small><strong>${tr(x.title)}</strong></button>`).join('')+(shown.length<full.length?`<button class="btn g" id="more">${U('more')} (${full.length})</button>`:'');
+ if(!G.all)$('#gb').scrollTop=0;
  /* desktop only: a muted preview for the one video under the mouse */
  if(FINE)$$('#grid .it').forEach(el=>{const x=shown[el.dataset.n];if(x.type!=='video')return;let v,t;
   el.onmouseenter=()=>t=setTimeout(()=>{v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.src=x.src;el.querySelector('.tile').append(v);v.play().catch(()=>{})},180);
@@ -660,7 +669,9 @@ document.addEventListener('click',e=>{const t=e.target,c=s=>t.closest(s);let el;
  if(el=c('[data-open]')){const col=byId(el.dataset.open);return openGal(tr(col.title),col.list,col.sq)}
  if(el=c('[data-col]'))return openView(byId(el.dataset.col).list,+el.dataset.i2);
  if(el=c('[data-client]')){const k=el.dataset.client;return openGal(catL(k),clientList(k))}
- if(el=c('[data-f]')){G.f=el.dataset.f;chips();return grid()}
+ if(c('#more')){G.all=true;return grid()}
+ if(c('#sr'))return openView([item('video','media/videos/showreel.mp4',["Showreel: 30 seconds of my work","شغلي بـ30 ثانية"],'Hussam Safar')],0);
+ if(el=c('[data-f]')){G.all=false;G.f=el.dataset.f;chips();return grid()}
  if(el=c('[data-n]'))return openView(shown,+el.dataset.n);
  if(c('.nb'))return step(c('.nb.n')?1:-1);
  if(t.id==='vm')return back();
