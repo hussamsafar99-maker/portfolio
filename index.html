@@ -190,7 +190,7 @@ html[dir=rtl] #fab{right:auto;left:16px}
 .x:hover{border-color:var(--gold)}
 .chips{display:flex;gap:8px;padding:10px 22px;overflow-x:auto;flex:none}
 .chips:empty{display:none}
-#more{grid-column:1/-1;justify-self:center;margin-top:14px;cursor:pointer;border:0}#sr{border:0;cursor:pointer;font:inherit;font-weight:700}
+#more{grid-column:1/-1;justify-self:center;margin-top:14px;cursor:pointer;border:0}
 .chips button{white-space:nowrap}
 .chips button.on{background:var(--gold);border-color:var(--gold);color:#0d1230}
 .ovb{overflow-y:auto;overscroll-behavior:contain;padding:12px 22px 40px;flex:1}
@@ -268,6 +268,13 @@ h1 .l{animation:drop .75s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(va
 @media(max-width:860px){.hero .stage{order:-1}.hero{padding-top:80px}.stage{height:450px;max-width:360px}.disc,.strips{width:310px;height:310px;margin:-140px 0 0 -155px}.me{width:350px}}
 @media(max-width:520px){.stage{height:370px;max-width:320px}.hero .wrap{gap:18px}.disc,.strips{width:280px;height:280px;margin:-120px 0 0 -140px}.me{width:312px}.fc{font-size:12px;padding:5px 11px}.say{right:6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+.bab{position:relative;width:min(360px,100%,calc((100svh - 150px)*.5625));aspect-ratio:9/16;margin:0 auto;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);direction:ltr}
+.bab canvas{display:block;width:100%;height:100%}.bab video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.bah{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 12px #000a;pointer-events:none}
+.bah::after{content:"⇆";position:absolute;top:62%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font:700 20px/1 sans-serif}
+.bal{position:absolute;bottom:14px;padding:4px 14px;border-radius:99px;background:#000a;color:#fff;font-weight:700;font-size:14px;pointer-events:none}.bal.l{left:12px}.bal.r{right:12px}
+.bab input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.bab button{position:absolute;top:10px;left:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:17px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -287,7 +294,7 @@ h1 .l{animation:drop .75s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(va
   <h1 data-i="h1"></h1>
   <div class="role" data-i="role"></div>
   <p class="bio" id="bio"></p>
-  <div class="btns"><button class="btn g" id="sr" data-i="b_reel"></button><a class="btn" href="#work" data-i="b_view"></a><a class="btn w wa" id="hwa" target="_blank" rel="noopener"></a></div>
+  <div class="btns"><a class="btn g" href="#work" data-i="b_view"></a><a class="btn" href="tour.html" data-i="b_tour"></a><a class="btn w wa" id="hwa" target="_blank" rel="noopener"></a></div>
   <div class="stats" id="stats"></div>
  </div>
  <div class="stage" id="stage">
@@ -299,6 +306,18 @@ h1 .l{animation:drop .75s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(va
  </div>
 </div></header>
 <div class="band" aria-hidden="true"><div id="band"></div></div>
+
+<section id="ba"><div class="wrap">
+ <div class="head rv"><div><div class="eye" data-i="e_ba"></div><h2 data-i="h_ba"></h2></div><p data-i="p_ba"></p></div>
+ <div class="bab rv">
+  <canvas id="bac" width="540" height="960"></canvas>
+  <video id="bav" src="media/videos/before_after.mp4?v=2" poster="media/videos/before_after.jpg?v=2" muted loop playsinline preload="none"></video>
+  <span class="bal l" data-i="ba_before"></span><span class="bal r" data-i="ba_after"></span>
+  <i class="bah" id="bah"></i>
+  <input type="range" id="bar" min="0" max="1000" value="500" aria-label="before / after">
+  <button type="button" id="bas">🔇</button>
+ </div>
+</div></section>
 
 <section id="work"><div class="wrap">
  <div class="head rv"><div><div class="eye" data-i="e_work"></div><h2 data-i="h_work"></h2></div><p data-i="p_work"></p></div>
@@ -386,6 +405,10 @@ const CATL={"My products":"منتجاتي","All":"الكل","Factory Price":"ف�
 const V=(t,c,n)=>({title:t,cat:c,type:"video",src:`media/videos/${n}.mp4`,poster:`media/videos/${n}.jpg`,asp:"9/16"});
 const I=(t,c,p,asp)=>({title:t,cat:c,type:"image",src:p,asp});
 const WORKS = [
+  V(["Reel: year-end Spanish porcelain offers","ريل: خصومات نهاية العام على البورسلان الإسباني"],"Factory Price","fp_yearend"),
+  V(["Reel: our strongest offers","ريل: أقوى العروض"],"Factory Price","fp_offers"),
+  V(["Reel: year-end discounts","ريل: خصومات نهاية العام"],"Al Satari","as_yearend"),
+  V(["Reel: porcelain offers from a voice note","ريل: عروض البورسلان من تسجيل صوتي"],"Al Satari","as_voice"),
   V(["Ad: without the price you're used to paying","إعلان: من غير السعر الذي اعتدت دفعه"],"Factory Price","fp_price"),
   V(["Reel: travertine at a steal","ريل: ترافرتين بسعر لقطة"],"Factory Price","fp_travertine"),
   V(["Reel: the 120×120 size","ريل: مقاس 120×120"],"Factory Price","fp_size"),
@@ -545,7 +568,7 @@ const STEPS = [["01",["Idea","الفكرة"],["We clarify your goal, your audien
 /* ====== page texts ====== */
 const UI={
  en:{n_work:"Work",n_clients:"Clients",n_services:"Services",n_biz:"AI Tools",n_contact:"Contact",whatsapp:"WhatsApp",lang:"عربي",
-  avail:"Open to full-time AI content & video roles in the UAE · Freelance welcome",hi:"Hey, I'm Hussam 👋",h1:"Hussam <i>Safar</i>",role:"AI Content Creator · AI Video Editor · Brand & Menu Designer",b_view:"See my work",b_reel:"▶ Showreel · 30s",more:"Show all",sound:"▶ Watch with sound",
+  avail:"Open to full-time AI content & video roles in the UAE · Freelance welcome",hi:"Hey, I'm Hussam 👋",h1:"Hussam <i>Safar</i>",role:"AI Content Creator · AI Video Editor · Brand & Menu Designer",b_view:"See my work",b_tour:"🛵 Tour my work",e_ba:"Same take",h_ba:"Before & after",p_ba:"Drag the line: on one side what I received (mostly a black screen and a voice), on the other my edit.",ba_before:"Before",ba_after:"After",more:"Show all",sound:"▶ Watch with sound",
   s1:"Videos",s2:"Designs & photos",s3:"Brands managed",s4:"Live AI products",
   e_work:"Portfolio",h_work:"My work <i>at a glance</i>",p_work:"A short look at each thing I do. Tap any item to open it, or view the full set.",all:"View all",
   e_clients:"Clients",h_clients:"Accounts I run <i>end to end</i>",p_clients:"Filming, design, editing, copywriting and publishing, all done by me.",followers:"Followers",posts:"Posts",insta:"Instagram",theirwork:"Their work",note_fol:"Follower counts as of 18 November 2026.",
@@ -554,7 +577,7 @@ const UI={
   h_contact:"Let's build something <i>great</i>",p_contact:"Send me your idea and I'll come back with a plan and a quote.",email:"Email me",linkedin:"LinkedIn",cv:"Download CV",copy:"Copy email",copied:"Email copied ✓",
   hello:"Hi Hussam, I saw your portfolio and I'd like to talk about a project.",all_f:"All",videos:"videos",designs:"designs",photos:"photos",clips:"clips",items:"items"},
  ar:{n_work:"الأعمال",n_clients:"العملاء",n_services:"الخدمات",n_biz:"أدواتي",n_contact:"تواصل",whatsapp:"واتساب",lang:"EN",
-  avail:"متاح لوظائف دوام كامل بالذكاء الاصطناعي في الإمارات · وللمشاريع الحرة",hi:"أهلاً، أنا حسام 👋",h1:"Hussam <i>Safar</i>",role:"صانع محتوى ومحرر فيديو بالذكاء الاصطناعي · مصمم هوية ومنيوهات",b_reel:"▶ الفيديو التعريفي · 30 ثانية",more:"شوف الكل",b_view:"شاهد أعمالي",sound:"▶ شاهد بالصوت",
+  avail:"متاح لوظائف دوام كامل بالذكاء الاصطناعي في الإمارات · وللمشاريع الحرة",hi:"أهلاً، أنا حسام 👋",h1:"Hussam <i>Safar</i>",role:"صانع محتوى ومحرر فيديو بالذكاء الاصطناعي · مصمم هوية ومنيوهات",more:"شوف الكل",b_view:"شاهد أعمالي",b_tour:"🛵 جولة بشغلي",e_ba:"نفس اللقطة",h_ba:"قبل وبعد",p_ba:"اسحب الخط: جهة يلي وصلني (أغلبه شاشة سودا وصوت)، وجهة بعد مونتاجي.",ba_before:"قبل",ba_after:"بعد",sound:"▶ شاهد بالصوت",
   s1:"فيديو",s2:"تصميم وصورة",s3:"علامات أديرها",s4:"منتجات ذكية شغّالة",
   e_work:"معرض الأعمال",h_work:"أعمالي <i>باختصار</i>",p_work:"نبذة عن كل نوع من شغلي. اضغط على أي عمل لفتحه، أو شاهد المجموعة كاملة.",all:"عرض الكل",
   e_clients:"العملاء",h_clients:"حسابات أديرها <i>من الألف إلى الياء</i>",p_clients:"التصوير والتصميم والمونتاج وكتابة المحتوى والنشر، كلها بنفسي.",followers:"متابع",posts:"منشور",insta:"إنستغرام",theirwork:"أعمالهم",note_fol:"أعداد المتابعين بتاريخ 18 نوفمبر 2026.",
@@ -670,7 +693,6 @@ document.addEventListener('click',e=>{const t=e.target,c=s=>t.closest(s);let el;
  if(el=c('[data-col]'))return openView(byId(el.dataset.col).list,+el.dataset.i2);
  if(el=c('[data-client]')){const k=el.dataset.client;return openGal(catL(k),clientList(k))}
  if(c('#more')){G.all=true;return grid()}
- if(c('#sr'))return openView([item('video','media/videos/showreel.mp4',["Showreel: 30 seconds of my work","شغلي بـ30 ثانية"],'Hussam Safar')],0);
  if(el=c('[data-f]')){G.all=false;G.f=el.dataset.f;chips();return grid()}
  if(el=c('[data-n]'))return openView(shown,+el.dataset.n);
  if(c('.nb'))return step(c('.nb.n')?1:-1);
@@ -751,6 +773,18 @@ if(FINE&&!calm){$('#cats').addEventListener('mousemove',e=>{const c=e.target.clo
 addEventListener('scroll',()=>{$('#nav').classList.toggle('s',scrollY>10);$('#prog').style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)})`},{passive:true});
 build();
 if(!calm){const t0=performance.now()+600;(function up(t){const p=Math.max(0,Math.min(1,(t-t0)/1400)),e=1-Math.pow(1-p,3);$$('[data-n]').forEach(b=>b.textContent=Math.round(b.dataset.n*e));if(p<1)requestAnimationFrame(up)})(performance.now())}
+
+/* before / after: one file holds both halves, so they can never drift apart */
+{const v=$('#bav'),c=$('#bac'),g=c.getContext('2d'),r=$('#bar'),h=$('#bah'),W=540,H=960;let pos=.5,on=false,touched=false,raf=0;
+ const poster=new Image();poster.src=v.poster;poster.onload=()=>draw();
+ function draw(){const src=v.readyState>=2?v:poster.complete&&poster.naturalWidth?poster:null;if(!src)return;const x=Math.round(pos*W);
+  if(x>0)g.drawImage(src,0,0,x,H,0,0,x,H);if(x<W)g.drawImage(src,W+x,0,W-x,H,x,0,W-x,H)}
+ const set=p=>{pos=p;h.style.left=p*100+'%';draw()};
+ const loop=t=>{if(!on)return;if(!touched)set(.5+Math.sin(t/3800)*.3);else draw();raf=requestAnimationFrame(loop)};
+ r.addEventListener('input',()=>{touched=true;set(r.value/1000);if(v.paused)v.play().catch(()=>{})});
+ $('#bas').onclick=()=>{v.muted=!v.muted;$('#bas').textContent=v.muted?'🔇':'🔊';v.play().catch(()=>{})};
+ new IntersectionObserver(([e])=>{on=e.isIntersecting;cancelAnimationFrame(raf);if(on){v.play().catch(()=>{});raf=requestAnimationFrame(loop)}else v.pause()},{threshold:.35}).observe(c);
+}
 </script>
 </body>
 </html>
