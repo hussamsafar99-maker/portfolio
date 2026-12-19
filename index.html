@@ -275,6 +275,7 @@ h1 .l{animation:drop .75s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(va
 .bal{position:absolute;bottom:14px;padding:4px 14px;border-radius:99px;background:#000a;color:#fff;font-weight:700;font-size:14px;pointer-events:none}.bal.l{left:12px}.bal.r{right:12px}
 .bab input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .bab button{position:absolute;top:10px;left:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:17px;cursor:pointer}
+.fv{max-width:900px;margin:0 auto;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9}.fv video{width:100%;height:100%;display:block}
 </style>
 </head>
 <body>
@@ -311,12 +312,17 @@ h1 .l{animation:drop .75s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(va
  <div class="head rv"><div><div class="eye" data-i="e_ba"></div><h2 data-i="h_ba"></h2></div><p data-i="p_ba"></p></div>
  <div class="bab rv">
   <canvas id="bac" width="540" height="960"></canvas>
-  <video id="bav" src="media/videos/before_after.mp4?v=2" poster="media/videos/before_after.jpg?v=2" muted loop playsinline preload="none"></video>
+  <video id="bav" src="media/videos/before_after_50.mp4" poster="media/videos/before_after_50.jpg" muted loop playsinline preload="none"></video>
   <span class="bal l" data-i="ba_before"></span><span class="bal r" data-i="ba_after"></span>
   <i class="bah" id="bah"></i>
   <input type="range" id="bar" min="0" max="1000" value="500" aria-label="before / after">
   <button type="button" id="bas">🔇</button>
  </div>
+</div></section>
+
+<section id="full"><div class="wrap">
+ <div class="head rv"><div><div class="eye" data-i="e_full"></div><h2 data-i="h_full"></h2></div><p data-i="p_full"></p></div>
+ <div class="fv rv"><video src="media/videos/satri_50_landscape.mp4" poster="media/videos/satri_50_landscape.jpg" controls playsinline preload="none"></video></div>
 </div></section>
 
 <section id="work"><div class="wrap">
@@ -569,7 +575,7 @@ const STEPS = [["01",["Idea","الفكرة"],["We clarify your goal, your audien
 /* ====== page texts ====== */
 const UI={
  en:{n_work:"Work",n_clients:"Clients",n_services:"Services",n_biz:"AI Tools",n_contact:"Contact",whatsapp:"WhatsApp",lang:"عربي",
-  avail:"Open to full-time AI content & video roles in the UAE · Freelance welcome",hi:"Hey, I'm Hussam 👋",h1:"Hussam <i>Safar</i>",role:"AI Content Creator · AI Photography & Video Editing · Brand Identity & Menu Designer",b_view:"See my work",b_tour:"🛵 Tour my work",e_ba:"Same take",h_ba:"Before & after",p_ba:"Drag the line: on one side what I received (mostly a black screen and a voice), on the other my edit.",ba_before:"Before",ba_after:"After",more:"Show all",sound:"▶ Watch with sound",
+  avail:"Open to full-time AI content & video roles in the UAE · Freelance welcome",hi:"Hey, I'm Hussam 👋",h1:"Hussam <i>Safar</i>",role:"AI Content Creator · AI Photography & Video Editing · Brand Identity & Menu Designer",b_view:"See my work",b_tour:"🛵 Tour my work",e_ba:"Same take",h_ba:"Before & after",p_ba:"Drag the line: on one side the raw footage, on the other my edit.",ba_before:"Before",ba_after:"After",e_full:"Full film",h_full:"50 years in one film",p_full:"The Al Satari golden-jubilee film, edited end to end. Landscape cut with English subtitles.",more:"Show all",sound:"▶ Watch with sound",
   s1:"Videos",s2:"Designs & photos",s3:"Brands managed",s4:"Live AI products",
   e_work:"Portfolio",h_work:"My work <i>at a glance</i>",p_work:"A short look at each thing I do. Tap any item to open it, or view the full set.",all:"View all",
   e_clients:"Clients",h_clients:"Accounts I run <i>end to end</i>",p_clients:"Filming, design, editing, copywriting and publishing, all done by me.",followers:"Followers",posts:"Posts",insta:"Instagram",theirwork:"Their work",note_fol:"Follower counts as of 18 November 2026.",
@@ -578,7 +584,7 @@ const UI={
   h_contact:"Let's build something <i>great</i>",p_contact:"Send me your idea and I'll come back with a plan and a quote.",email:"Email me",linkedin:"LinkedIn",cv:"Download CV",copy:"Copy email",copied:"Email copied ✓",
   hello:"Hi Hussam, I saw your portfolio and I'd like to talk about a project.",all_f:"All",videos:"videos",designs:"designs",photos:"photos",clips:"clips",items:"items"},
  ar:{n_work:"الأعمال",n_clients:"العملاء",n_services:"الخدمات",n_biz:"أدواتي",n_contact:"تواصل",whatsapp:"واتساب",lang:"EN",
-  avail:"متاح لوظائف دوام كامل بالذكاء الاصطناعي في الإمارات · وللمشاريع الحرة",hi:"أهلاً، أنا حسام 👋",h1:"Hussam <i>Safar</i>",role:"صانع محتوى بالذكاء الاصطناعي · تصوير ومونتاج فيديو · مصمم هوية ومنيوهات",more:"شوف الكل",b_view:"شاهد أعمالي",b_tour:"🛵 جولة بشغلي",e_ba:"نفس اللقطة",h_ba:"قبل وبعد",p_ba:"اسحب الخط: جهة يلي وصلني (أغلبه شاشة سودا وصوت)، وجهة بعد مونتاجي.",ba_before:"قبل",ba_after:"بعد",sound:"▶ شاهد بالصوت",
+  avail:"متاح لوظائف دوام كامل بالذكاء الاصطناعي في الإمارات · وللمشاريع الحرة",hi:"أهلاً، أنا حسام 👋",h1:"Hussam <i>Safar</i>",role:"صانع محتوى بالذكاء الاصطناعي · تصوير ومونتاج فيديو · مصمم هوية ومنيوهات",more:"شوف الكل",b_view:"شاهد أعمالي",b_tour:"🛵 جولة بشغلي",e_ba:"نفس اللقطة",h_ba:"قبل وبعد",p_ba:"اسحب الخط: جهة التصوير الخام، وجهة بعد مونتاجي.",ba_before:"قبل",ba_after:"بعد",e_full:"الفيلم كامل",h_full:"خمسين عاماً بفيلم واحد",p_full:"فيلم اليوبيل الذهبي للسطري، مونتاج كامل. نسخة عرضية بترجمة إنجليزية.",sound:"▶ شاهد بالصوت",
   s1:"فيديو",s2:"تصميم وصورة",s3:"علامات أديرها",s4:"منتجات ذكية شغّالة",
   e_work:"معرض الأعمال",h_work:"أعمالي <i>باختصار</i>",p_work:"نبذة عن كل نوع من شغلي. اضغط على أي عمل لفتحه، أو شاهد المجموعة كاملة.",all:"عرض الكل",
   e_clients:"العملاء",h_clients:"حسابات أديرها <i>من الألف إلى الياء</i>",p_clients:"التصوير والتصميم والمونتاج وكتابة المحتوى والنشر، كلها بنفسي.",followers:"متابع",posts:"منشور",insta:"إنستغرام",theirwork:"أعمالهم",note_fol:"أعداد المتابعين بتاريخ 18 نوفمبر 2026.",
