@@ -204,6 +204,7 @@ html[dir=rtl] #fab{right:auto;left:16px}
 .it strong{display:block;font-size:13px;font-weight:500;line-height:1.45}
 @media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}.ovb{padding:10px 14px 40px}.chips,.ovh{padding-inline:14px}}
 #vw{z-index:60;background:rgba(7,10,28,.98)}
+#vn{direction:ltr}
 .vh{display:flex;align-items:center;gap:12px;padding:8px 16px;font-size:13px;color:var(--mute)}
 .vm{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;padding:0 72px}
 .vm img,.vm video{max-width:100%;max-height:100%;border-radius:12px;background:#000;object-fit:contain}
@@ -268,6 +269,12 @@ h1 .l{animation:drop .75s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(va
 @media(max-width:860px){.hero .stage{order:-1}.hero{padding-top:80px}.stage{height:450px;max-width:360px}.disc,.strips{width:310px;height:310px;margin:-140px 0 0 -155px}.me{width:350px}}
 @media(max-width:520px){.stage{height:370px;max-width:320px}.hero .wrap{gap:18px}.disc,.strips{width:280px;height:280px;margin:-120px 0 0 -140px}.me{width:312px}.fc{font-size:12px;padding:5px 11px}.say{right:6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+.cat.s12{grid-column:1/-1}
+@media(max-width:700px){.strip.rg{grid-template-columns:1fr 1fr}}
+.strip.all9{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:700px){.strip.all9{grid-template-columns:repeat(3,1fr);gap:6px}}
+footer a{color:inherit;text-decoration:underline}
+@media(max-width:520px){.hero .stage{height:270px;max-width:260px}.hero .disc,.hero .strips{width:200px;height:200px;margin:-85px 0 0 -100px}.hero .me{width:225px}}
 .bab{position:relative;width:min(360px,100%,calc((100svh - 150px)*.5625));aspect-ratio:9/16;margin:0 auto;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);direction:ltr}
 .bab canvas{display:block;width:100%;height:100%}.bab video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .bah{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 12px #000a;pointer-events:none}
@@ -320,14 +327,14 @@ h1 .l{animation:drop .75s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(va
  </div>
 </div></section>
 
-<section id="full"><div class="wrap">
- <div class="head rv"><div><div class="eye" data-i="e_full"></div><h2 data-i="h_full"></h2></div><p data-i="p_full"></p></div>
- <div class="fv rv"><video src="media/videos/satri_50_landscape.mp4" poster="media/videos/satri_50_landscape.jpg" controls playsinline preload="none"></video></div>
-</div></section>
-
 <section id="work"><div class="wrap">
  <div class="head rv"><div><div class="eye" data-i="e_work"></div><h2 data-i="h_work"></h2></div><p data-i="p_work"></p></div>
  <div class="cats" id="cats"></div>
+</div></section>
+
+<section id="full"><div class="wrap">
+ <div class="head rv"><div><div class="eye" data-i="e_full"></div><h2 data-i="h_full"></h2></div><p data-i="p_full"></p></div>
+ <div class="fv rv"><video src="media/videos/satri_50_landscape.mp4" poster="media/videos/satri_50_landscape.jpg" controls playsinline preload="none"></video></div>
 </div></section>
 
 <section id="clients"><div class="wrap">
@@ -409,111 +416,48 @@ const SERVICES = [
 ];
 const CATL={"My products":"منتجاتي","All":"الكل","Factory Price":"فاكتوري برايس","Al Satari":"السطري","Mandi Al Deera":"مندي الديرة","Al Deera Express":"الديرة إكسبريس","Tadawul":"تداول",
   "Chicken":"دجاج","Lamb":"لحم","Grills":"مشاوي","Fish":"سمك","Salads":"سلطات","Stews":"قلابات","Starters":"مقبلات","Desserts":"حلويات"};
-const V=(t,c,n)=>({title:t,cat:c,type:"video",src:`media/videos/${n}.mp4`,poster:`media/videos/${n}.jpg`,asp:"9/16"});
+const V=(t,c,n)=>({title:t,cat:c,type:"video",src:`media/reels/${n}.mp4`,poster:`media/reels/${n}.jpg`,asp:"9/16"});
 const I=(t,c,p,asp)=>({title:t,cat:c,type:"image",src:p,asp});
 const WORKS = [
-  V(["Reel: year-end Spanish porcelain offers","ريل: خصومات نهاية العام على البورسلان الإسباني"],"Factory Price","fp_yearend"),
-  V(["Reel: our strongest offers","ريل: أقوى العروض"],"Factory Price","fp_offers"),
-  V(["Reel: year-end discounts","ريل: خصومات نهاية العام"],"Al Satari","as_yearend"),
-  V(["Reel: porcelain offers from a voice note","ريل: عروض البورسلان من تسجيل صوتي"],"Al Satari","as_voice"),
-  V(["Ad: without the price you're used to paying","إعلان: من غير السعر الذي اعتدت دفعه"],"Factory Price","fp_price"),
   V(["Reel: travertine at a steal","ريل: ترافرتين بسعر لقطة"],"Factory Price","fp_travertine"),
-  V(["Reel: the 120×120 size","ريل: مقاس 120×120"],"Factory Price","fp_size"),
-  V(["Reel: Spanish porcelain","ريل: البورسلان الإسباني"],"Al Satari","as_spanish"),
+  V(["Reel: parquet challenge, A or B","ريل: تحدي الباركيه A أو B"],"Al Satari","as_parquet"),
+  V(["Pixel-art intro with our mascot","ريل تعريفي بيكسل مع الشخصية"],"Al Deera Express","ex_intro_pixel"),
+  V(["AI ad: Mona Lisa wants a bite","إعلان ذكاء اصطناعي: الموناليزا جاعت"],"Mandi Al Deera","md_monalisa"),
+  V(["Animated villa floor plan","مخطط فيلا متحرك"],"Al Satari","as_villa3"),
+  V(["BIG 5 Dubai event reel","ريل معرض BIG 5 دبي"],"Al Satari","satri_b5"),
+  V(["Porcelain podcast clip","مقطع من بودكاست البورسلان"],"Al Satari","pod_1"),
+  V(["National Day reel","ريل اليوم الوطني"],"Mandi Al Deera","md_national"),
+  V(["Union Day: seven emirates","عيد الاتحاد: سبع إمارات"],"Al Satari","as_union"),
+  V(["Reel: our strongest offers","ريل: أقوى العروض"],"Factory Price","fp_offers"),
+  V(["Reel: the onyx slabs","ريل: ألواح الأونيكس"],"Al Satari","as_batches"),
+  V(["Offer reel: mandi combo","ريل عرض: كومبو المندي"],"Al Deera Express","ex_offer119"),
+  V(["Signing ceremony, split screen","حفل التوقيع بشاشة مقسومة"],"Al Satari","as_signing"),
+  V(["Union Day: night showroom","عيد الاتحاد: المعرض ليلاً"],"Factory Price","fp_union_night"),
+  V(["Porcelain offers from a voice note","عروض البورسلان من تسجيل صوتي"],"Al Satari","as_voice"),
+  V(["Reel: year-end discounts","ريل: خصومات نهاية العام"],"Al Satari","as_yearend"),
+  V(["Reel: year-end Spanish porcelain offers","ريل: خصومات نهاية العام على البورسلان"],"Factory Price","fp_yearend"),
+  V(["Ad: without the price you're used to paying","إعلان: من غير السعر الذي اعتدت دفعه"],"Factory Price","fp_price"),
+  V(["Union Day: from the heart of Abu Dhabi","عيد الاتحاد: من قلب أبوظبي"],"Factory Price","fp_union"),
   V(["Reel: charcoal-grilled makhmoud lamb","ريل: مخمود لحم على الفحم"],"Mandi Al Deera","md_grill"),
   V(["Reel: come and eat with me","ريل: تعال كُل معي"],"Mandi Al Deera","md_eat"),
-  V(["Motion: two-chicken mandi offer, 149","موشن: عرض دجاجتين مندي 149"],"Al Deera Express","ex_motion149"),
-  V(["Gold webinar: 18 November","ويبينار الذهب: 18 نوفمبر"],"Tadawul","td_18"),
-  V(["Villa floor plan: version 3","مخطط الفيلا: النسخة 3"],"Al Satari","as_villa3"),
-  V(["Reel: Spanish porcelain offers","ريل: عروض البورسلان الإسباني"],"Al Satari","as_porcelain_offers"),
-  V(["Reel: offers on 120×120","ريل: خصومات 120×120"],"Al Satari","as_offers120"),
-  V(["Reel: facade cladding","ريل: تلبيس الواجهات"],"Al Satari","as_facade"),
-  V(["Reel: the onyx slabs","ريل: ألواح الأونيكس"],"Al Satari","as_batches"),
-  V(["Reel: parquet challenge, A or B","ريل: تحدي الباركيه A أو B"],"Al Satari","as_parquet"),
-  V(["Reel: the parquet checklist","ريل: قائمة اختيار الباركيه"],"Al Satari","as_checklist"),
-  V(["Reel: why Spanish porcelain","ريل: ليش البورسلان الإسباني"],"Al Satari","as_spanish_long"),
-  V(["Signing ceremony, split screen","حفل التوقيع بشاشة مقسومة"],"Al Satari","as_signing"),
-  V(["UAE Union Day greeting","تهنئة عيد الاتحاد"],"Al Satari","as_union"),
-  V(["Motion graphics: tile sizes","موشن جرافيك: المقاسات"],"Al Satari","as_motion"),
-  V(["Reel: choosing a tile size","ريل: اختيار المقاس"],"Al Satari","as_sizes"),
-  V(["Union Day: from the heart of Abu Dhabi","عيد الاتحاد: من قلب أبوظبي"],"Factory Price","fp_union"),
-  V(["Union Day: marble edition","عيد الاتحاد: نسخة الرخام"],"Factory Price","fp_union_marble"),
-  V(["Union Day: night showroom","عيد الاتحاد: المعرض ليلاً"],"Factory Price","fp_union_night"),
-  V(["Motion graphics ad","إعلان موشن جرافيك"],"Factory Price","fp_motion"),
-  V(["Reel: the finish you notice first","ريل: التشطيب من أول نظرة"],"Factory Price","fp_finish"),
-  V(["Ad: strength and durability","إعلان: قوة ومتانة"],"EXA","fp_strength"),
-  V(["From our kitchen, with voice over","من مطبخنا مع تعليق صوتي"],"Mandi Al Deera","md_kitchen"),
-  V(["Union Day at the restaurant","عيد الاتحاد في المطعم"],"Mandi Al Deera","md_union"),
-  V(["Union Day, drawn animation","عيد الاتحاد بأنيميشن الرسم"],"Mandi Al Deera","md_union_draw"),
-  V(["National Day reel","ريل اليوم الوطني"],"Mandi Al Deera","md_national"),
-  V(["Restaurant promo motion","موشن ترويجي للمطعم"],"Mandi Al Deera","md_promo"),
-  V(["New dishes reel","ريل الأطباق الجديدة"],"Mandi Al Deera","md_new_dishes"),
-  V(["AI ad: Mona Lisa wants a bite","إعلان ذكاء اصطناعي: الموناليزا جاعت"],"Mandi Al Deera","md_monalisa"),
-  V(["Pixel-art intro with our mascot","ريل تعريفي بيكسل مع الشخصية"],"Al Deera Express","ex_intro_pixel"),
-  V(["Ad for my cafe pager app","إعلان تطبيق البيجر للمقاهي"],"My products","pg_nida"),
-  V(["Sharjah showroom: see it yourself","معرض الشارقة: شوف بنفسك"],"Al Satari","as_sharjah1"),
-  V(["Sharjah showroom: EXA Al Fanar","معرض الشارقة: إكسا الفنار"],"Al Satari","as_sharjah2"),
-  V(["Motion graphics: strength and sizes","موشن جرافيك: المتانة والمقاسات"],"EXA","exa_motion"),
-  V(["AI shot: company tribute","لقطة ذكاء اصطناعي: تكريم الشركة"],"AI video","ai_satari"),
-  V(["AI shot: showroom celebration","لقطة ذكاء اصطناعي: احتفال المعرض"],"AI video","ai_fp"),
-  I(["Weekend madfoon feast","ويكند المدفون"],"Mandi Al Deera","media/designs/web/md33.jpg","700/874"),
-  I(["Even the Mona Lisa gave in","حتى الموناليزا ما قاومت"],"Mandi Al Deera","media/designs/web/md22.jpg","700/700"),
-  I(["The kashmiri story","الكشميري حكاية"],"Mandi Al Deera","media/designs/web/md28.jpg","700/700"),
-  I(["When hungry, that's all I see","وأنا جوعان ما بشوف غيره"],"Mandi Al Deera","media/designs/web/md46.jpg","700/700"),
-  I(["Meat versus chicken","لحم ضد دجاج"],"Mandi Al Deera","media/designs/web/md47.jpg","700/932"),
-  I(["The mood-changing equation","معادلة تغيّر مودك"],"Mandi Al Deera","media/designs/web/md19.jpg","700/700"),
-  I(["Live the moment, order now","عيش اللحظة واطلب"],"Mandi Al Deera","media/designs/web/md26.jpg","700/700"),
-  I(["Alfahsa with maloh bread","الفحسة مع ملوح"],"Mandi Al Deera","media/designs/web/md_fahsa.jpg","1080/1350"),
-  I(["Chicken or lamb mandi?","مندي دجاج ولا لحم؟"],"Mandi Al Deera","media/designs/web/md_two.jpg","1080/1350"),
-  I(["The steps to happiness","خطوات السعادة"],"Mandi Al Deera","media/designs/web/md_steps.jpg","1080/1080"),
-  I(["Event catering","ضيافة الفعاليات"],"Mandi Al Deera","media/designs/web/md_events.jpg","1080/1350"),
-  I(["Now on Talabat","صرنا على طلبات"],"Mandi Al Deera","media/designs/web/md_talabat.jpg","1080/1080"),
-  I(["Comic series: why did you scroll?","سلسلة كوميدية: ليش سحبت؟"],"Mandi Al Deera","media/designs/web/md_comic1.jpg","1080/1350"),
-  I(["Comic series: scrolled again?","سلسلة كوميدية: سحبتها مرة ثانية؟"],"Mandi Al Deera","media/designs/web/md_comic2.jpg","1080/1350"),
-  I(["Comic series: the trade","سلسلة كوميدية: التبديل"],"Mandi Al Deera","media/designs/web/md_comic3.jpg","1080/1350"),
-  I(["Kashmiri chicken","دجاج كشميري"],"Mandi Al Deera","media/designs/web/md_kashmiri.jpg","1080/1350"),
-  I(["Mandi with its sauce","مندي مع صوصه"],"Mandi Al Deera","media/designs/web/md_honey.jpg","1080/1350"),
-  I(["Masoob Malaki","معصوب ملكي"],"Mandi Al Deera","media/designs/web/md_masoob.jpg","1080/1080"),
-  I(["Areeka","عريكة"],"Mandi Al Deera","media/designs/web/md_areeka.jpg","1080/1080"),
-  I(["Banana fatah","فتة موز"],"Mandi Al Deera","media/designs/web/md_banana.jpg","1080/1080"),
-  I(["Date fatah","فتة تمر"],"Mandi Al Deera","media/designs/web/md_date.jpg","1080/1080"),
-  I(["Cheese kunafa","كنافة جبنة"],"Mandi Al Deera","media/designs/web/md_cheese.jpg","1080/1080"),
-  I(["Nutella kunafa","كنافة نوتيلا"],"Mandi Al Deera","media/designs/web/md_nutella.jpg","1080/1080"),
-  I(["Hot meals for the whole team","وجبات ساخنة لكامل الفريق"],"Mandi Al Deera","media/designs/web/md_ev2.jpg","1080/1350"),
-  I(["An experience everyone loves","تجربة يحبها الجميع"],"Mandi Al Deera","media/designs/web/md_ev3.jpg","1080/1350"),
-  I(["Serving your guests well","تقديم يليق بضيوفك"],"Mandi Al Deera","media/designs/web/md_ev4.jpg","1080/1350"),
-  I(["Small and large occasions","من المناسبات الصغيرة للكبيرة"],"Mandi Al Deera","media/designs/web/md_ev5.jpg","1080/1350"),
-  I(["Ready for your next event","جاهزين لفعاليتك القادمة"],"Mandi Al Deera","media/designs/web/md_ev6.jpg","1080/1350"),
+  V(["Podcast: interviewer question on screen","بودكاست: سؤال المحاور على الشاشة"],"Al Satari","pod_q"),
+  V(["“How to choose porcelain?” main reel","«كيف تختار البورسلان؟» الريل الرئيسي"],"Al Satari","pod_main"),
+  V(["Short reel: how much should I order?","ريل قصير: كم أطلب؟"],"Al Satari","sp_r1"),
   I(["Meet Sheibat Al Deera, our mascot","تعرّفوا على شيبة الديرة"],"Al Deera Express","media/designs/web/ex_sheeba.jpg","1080/1350"),
-  I(["And this is Qidra","وهذا قِدرة"],"Al Deera Express","media/designs/web/ex_qidra.jpg","1080/1350"),
-  I(["He cooks, Qidra serves","الشيبة يطبخ وقدرة يسلّم"],"Al Deera Express","media/designs/web/ex_duo.jpg","1080/1350"),
-  I(["Teaser: something new is coming","تشويقة: شي جديد ياي"],"Al Deera Express","media/designs/web/ex_teaser.jpg","1080/1350"),
-  I(["Story: the smell gets there first","ستوري: الريحة تسبقك"],"Al Deera Express","media/designs/web/ex_st_smell.jpg","1080/1920"),
-  I(["Google review cards, Arabic","بطاقات تقييم قوقل"],"Mandi Al Deera","media/designs/web/md_card_ar.jpg","1080/810"),
-  I(["Google review cards, English","بطاقات التقييم بالإنكليزي"],"Mandi Al Deera","media/designs/web/md_card_en.jpg","1080/810"),
-  I(["Live the moment","عِش اللحظة"],"Mandi Al Deera","media/designs/web/mp4.jpg","1/1"),
-  I(["The majlis table","مجلس عربي"],"Mandi Al Deera","media/designs/web/mp29.jpg","1/1"),
-  I(["Dessert menu","قائمة الحلويات"],"Mandi Al Deera","media/designs/web/mp43.jpg","1/1"),
-  I(["Dangerously good","طعم خطير"],"Mandi Al Deera","media/designs/web/mp56.jpg","1/1"),
-  I(["Scientific proof: even babies love mandi","إثبات علمي: حتى الأجنّة تعشق المندي"],"Mandi Al Deera","media/designs/web/mp52.jpg","1/1"),
+  I(["Which team are you on?","من أي فريق أنت؟"],"Mandi Al Deera","media/designs/web/md_vs.jpg","4/5"),
+  I(["Best makhmoud in Al Ain","أفضل مخمود في العين"],"Mandi Al Deera","media/designs/web/md_google.jpg","4/5"),
   I(["Madfoon o'clock","وقت المدفون"],"Mandi Al Deera","media/designs/web/md20.jpg","1/1"),
-  I(["Eid Al-Adha greeting","تهنئة عيد الأضحى"],"Mandi Al Deera","media/designs/web/md21.jpg","1/1"),
+  I(["The kashmiri story","الكشميري حكاية"],"Mandi Al Deera","media/designs/web/md28.jpg","700/700"),
+  I(["Weekend madfoon feast","ويكند المدفون"],"Mandi Al Deera","media/designs/web/md33.jpg","700/874"),
   I(["Combo: one-chicken mandi, 59","كومبو: دجاجة مندي، 59"],"Al Deera Express","media/designs/web/ex59.jpg","9/16"),
-  I(["Combo: two-chicken mandi, 109","كومبو: دجاجتان مندي، 109"],"Al Deera Express","media/designs/web/ex109.jpg","9/16"),
-  I(["Combo: two-chicken mandi, 149","كومبو: دجاجتان مندي، 149"],"Al Deera Express","media/designs/web/ex149.jpg","9/16"),
-  I(["Supreme combo, 219","الكومبو السوبريم، 219"],"Al Deera Express","media/designs/web/ex219.jpg","9/16"),
-  I(["Spanish slabs: Saint Laurent","سلابات إسبانية: سان لوران"],"Al Satari","media/designs/web/8.jpg","4/5"),
-  I(["Spanish slabs: Atlantis Gold","سلابات إسبانية: أتلانتس جولد"],"Al Satari","media/designs/web/9.jpg","4/5"),
-  I(["Spanish slabs: Mayfair Oak","سلابات إسبانية: ماي فير أوك"],"Al Satari","media/designs/web/11.jpg","4/5"),
-  I(["Warmth in every detail","دفء في كل تفصيلة"],"Al Satari","media/designs/web/27.jpg","4/5"),
-  I(["A porcelain for every style","بورسلان لكل ستايل"],"Factory Price","media/designs/web/10.jpg","4/5"),
-  I(["See, compare, choose with confidence","شاهد، قارن، واختر بثقة"],"Factory Price","media/designs/web/13.jpg","4/5"),
-  I(["Porcelain isn't just for floors","البورسلان ليس للأرضيات فقط"],"Factory Price","media/designs/web/15.jpg","4/5"),
-  I(["Tile size changes the space","مقاس البلاطة يغيّر المساحة"],"Factory Price","media/designs/web/17.jpg","4/5"),
-  I(["A statement in gloss","لمعة لافتة"],"Factory Price","media/designs/web/21.jpg","4/5"),
-  I(["From a tile to a space that tells your taste","من بلاطة إلى مساحة تحكي ذوقك"],"Factory Price","media/designs/web/23.jpg","4/5"),
-  I(["1 cm or 2 cm?","1 سم أو 2 سم؟"],"Factory Price","media/designs/web/24.jpg","4/5"),
-  I(["Your bathroom deserves the details","حمّامك يستحق تفاصيل تليق به"],"Factory Price","media/designs/web/26.jpg","4/5")
+  I(["Google review cards","بطاقات تقييم قوقل"],"Mandi Al Deera","media/designs/web/md_card_ar.jpg","1080/810")
+];
+/* marble and porcelain designs — files in media/marble: [number, English, Arabic, account] */
+const MARBLE = [
+  [1,"Marble look, without the flaws","جمال الرخام بدون عيوبه","Al Satari"],[2,"Bathroom scene","مشهد حمّام","Factory Price"],[3,"Luxury in every step","فخامة في كل خطوة","Factory Price"],
+  [4,"Beauty that reaches outdoors","جمال يمتد إلى خارج المنزل","Factory Price"],[5,"Two slabs, one story","لوحين حكاية واحدة","Al Satari"],[6,"Water-resistant countertops","كاونترات مقاومة للماء","Al Satari"],
+  [7,"More room for creativity","مساحة أكبر للإبداع","Al Satari"],[8,"Before you choose a countertop","قبل تختار الكاونتر","Al Satari"],[9,"The floor from another angle","الأرضية من زاوية ثانية","Al Satari"],
+  [10,"Same material, different feel","نفس المادة وإحساس مختلف","Factory Price"],[11,"Not just porcelain: a work of art","مش مجرد بورسلان: قطعة فنية","Factory Price"],[12,"Large-format slabs","سلابات كبيرة المقاس","Al Satari"]
 ];
 /* Accounts (follower counts from screenshots taken 2026-11-18, update when they change) */
 const TAGS = [["Filming","تصوير"],["Design","تصميم"],["Editing","مونتاج"],["Content","محتوى"],["Publishing","نشر"]];
@@ -536,57 +480,30 @@ const BIZ = [
    feats:[["A guest page and a staff page","صفحة للضيف وصفحة للموظفين"],["Instant alert when the order is ready","تنبيه فوري عند جاهزية الطلب"],["Coming next: loyalty card, name calling and a queue system","قادماً: بطاقة ولاء، نداء بالاسم، ونظام طوابير"]],
    link:"https://pager-mnzi.onrender.com",linkText:["View live system","شاهد النظام الحي"]}
 ];
-/* BIG 5 coverage + AI video tools — files in media/videos */
-const BIG5 = [
-  {title:["Al Satari at BIG 5 and Sohar Porcelain","السطري في BIG 5 ومصنع صحار"],tag:["Event reel · 44 sec","ريل المعرض · 44 ثانية"],n:"satri_b5"},
-  {title:["Interview: Sohar Porcelain, Oman","مقابلة: مصنع صحار العماني"],tag:["Interview · 1 min","مقابلة · دقيقة"],n:"iv_b5"},
-  {title:["BIG 5 report: part 1","تقرير BIG 5: الجزء 1"],tag:["On-site report · 1 min","تقرير ميداني · دقيقة"],n:"b5_p1"},
-  {title:["BIG 5 report: part 2","تقرير BIG 5: الجزء 2"],tag:["On-site report · 1 min","تقرير ميداني · دقيقة"],n:"b5_p2"}
-];
-/* Podcast clips — files in media/videos */
-const PODCASTS = [
-  {title:["Podcast: types of tile finishes","بودكاست: أنواع الفينش"],tag:["Al Satari · 69 sec","السطري · 69 ثانية"],n:"sp_finish"},
-  {title:["Podcast: tile waste percentage","بودكاست: نسبة الهدر"],tag:["Al Satari · 1 min","السطري · دقيقة"],n:"sp_waste"},
-  {title:["Reel: how much should I order?","ريل: كم أطلب؟"],tag:["Short reel","ريل قصير"],n:"sp_r1"},
-  {title:["Reel: the waste percentage","ريل: نسبة الهدر"],tag:["Short reel","ريل قصير"],n:"sp_r2"},
-  {title:["Reel: keep some extra","ريل: احتفظ بزيادة"],tag:["Short reel","ريل قصير"],n:"sp_r3"},
-  {title:["“How to choose porcelain?” podcast: main reel","بودكاست «كيف تختار البورسلان؟»: الريل الرئيسي"],tag:["90-second reel · single camera","ريل 90 ثانية · كاميرا واحدة"],n:"pod_main"},
-  {title:["Interviewer question on screen","سؤال المحاور على الشاشة"],tag:["Captions + question card","كابشن + بطاقة سؤال"],n:"pod_q"},
-  {title:["Porcelain podcast: clip 1","بودكاست البورسلان: المقطع 1"],tag:["Dual-camera split screen","تقسيم شاشة بكاميرتين"],n:"pod_1"},
-  {title:["Porcelain podcast: clip 2","بودكاست البورسلان: المقطع 2"],tag:["Dual-camera split screen","تقسيم شاشة بكاميرتين"],n:"pod_2"},
-  {title:["Porcelain podcast: clip 3 (one minute)","بودكاست البورسلان: المقطع 3 (دقيقة)"],tag:["Dual-camera split screen","تقسيم شاشة بكاميرتين"],n:"pod_3"},
-  {title:["Porcelain podcast: clip 4","بودكاست البورسلان: المقطع 4"],tag:["Dual-camera split screen","تقسيم شاشة بكاميرتين"],n:"pod_4"}
-];
 /* Menu photoshoot — files in media/photos: [file id, English, Arabic, category] */
 const PHOTOS = [
-  [10,"Chicken mandi","مندي دجاج","Chicken"],[8,"Grilled chicken on rice","دجاج مشوي على الأرز","Chicken"],[7,"Chicken and rice","دجاج بالأرز","Chicken"],
-  [110,"Lamb mandi","مندي لحم","Lamb"],[113,"Lamb madfoon","مدفون لحم","Lamb"],[112,"Lamb mandi","مندي لحم","Lamb"],
-  [115,"Mixed grill","مشاوي مشكّلة","Grills"],[116,"Grilled lamb ribs","ريش مشوية","Grills"],[118,"Grill with flatbread","مشاوي مع الخبز","Grills"],
-  [17,"Grilled fish with rice","سمك مشوي مع الأرز","Fish"],[19,"Grilled fish","سمك مشوي","Fish"],
-  [12,"Garden salad","سلطة خضار","Salads"],[13,"Pomegranate salad","سلطة بالرمان","Salads"],[16,"Greek salad","سلطة يونانية","Salads"],
-  [21,"Stew","قلابة","Stews"],[24,"Stew","قلابة","Stews"],
-  [121,"Hummus with meat","حمص باللحم","Starters"],[125,"Stuffed vine leaves","ورق عنب","Starters"],[128,"Samosa","سمبوسة","Starters"],[130,"Kibbeh","كبة","Starters"],
-  [4,"Kunafa","كنافة","Desserts"],[1,"Date and nut dessert","حلى بالمكسرات والتمر","Desserts"],[2,"Date dessert","حلى بالتمر","Desserts"]
+  [201,"Lamb mandi","مندي لحم","Lamb"],[202,"Chicken mandi","مندي دجاج","Chicken"],[115,"Mixed grill","مشاوي مشكّلة","Grills"],[19,"Grilled fish","سمك مشوي","Fish"],
+  [125,"Stuffed vine leaves","ورق عنب","Starters"],[13,"Pomegranate salad","سلطة بالرمان","Salads"],[24,"Stew","قلابة","Stews"],[128,"Samosa","سمبوسة","Starters"]
 ];
 /* Menu story designs — files in media/menu */
-const MENU_ALL=[["Chicken","st_chk-madfoon",["Madfoon","مدفون"]],["Chicken","st_chk-madhbi",["Madhbi chicken","مظبي"]],["Chicken","st_chk-majboos",["Majboos","مجبوس"]],["Chicken","st_chk-makhmoud",["Makhmoud","مخمود"]],["Chicken","st_chk-mandi",["Mandi","مندي"]],["Chicken","st_chk-zurbian",["Zurbian","زربيان"]],["Chicken","st_madhbi-chicken-cream",["Madhbi chicken","مظبي الدجاج"]],["Chicken","st_mandi-chicken",["Chicken mandi","مندي الدجاج"]],["Chicken","st_mandi-chicken-bold",["Chicken mandi","مندي الدجاج"]],["Chicken","st_mandi-chicken-table",["Chicken mandi table","سفرة مندي الدجاج"]],["Chicken","st_zurbian-chicken-watermark",["Zurbian chicken","زربيان الدجاج"]],["Local meat","st_dune-barma",["Barma","برمة"]],["Local meat","st_dune-madfoon",["Madfoon","مدفون"]],["Local meat","st_dune-majboos",["Majboos","مجبوس"]],["Local meat","st_dune-makhmoud",["Makhmoud","مخمود"]],["Local meat","st_dune-mandi",["Mandi","مندي"]],["Local meat","st_local-madfoon",["Madfoon","مدفون"]],["Local meat","st_local-majboos",["Majboos","مجبوس"]],["Local meat","st_local-makhmoud",["Makhmoud","مخمود"]],["Local meat","st_local-mandi",["Mandi","مندي"]],["Local meat","st_local-meat-mandi",["Local meat mandi","مندي اللحم المحلي"]],["Local meat","st_local-overview",["Local meat dishes","أطباق اللحم المحلي"]],["Local meat","st_makhmoud-arch",["Makhmoud lamb","مخمود لحم"]],["Grills","st_fire-arayes",["Arayes","عرايس"]],["Grills","st_fire-kebab",["Kebab","كباب"]],["Grills","st_fire-kingfish",["Kingfish","كنعد"]],["Grills","st_fire-lamb-chops",["Lamb chops","ريش غنم"]],["Grills","st_fire-mixed-grill",["Mixed grill","مشاوي مشكلة"]],["Grills","st_fire-salmon",["Salmon","سلمون"]],["Grills","st_fire-shish-taouk",["Shish taouk","شيش طاووق"]],["Grills","st_fire-shrimp",["Shrimp","روبيان"]],["Grills","st_fire-supreme",["Supreme","سوبريم"]],["Grills","st_fire-tikka",["Tikka","تكة"]],["New dishes","st_kashmiri-chicken",["Kashmiri chicken","دجاج كشميري"]],["New dishes","st_mp-barma",["Barma","برمة"]],["New dishes","st_mp-fakhara",["Fakhara","فخارة كشميري"]],["New dishes","st_mp-hamsa",["Hamsa","حمسة"]],["New dishes","st_mp-haneeth-shoulder",["Haneeth shoulder","حنيذ كتف"]],["New dishes","st_mp-haneeth-side",["Haneeth side","حنيذ جنب"]],["New dishes","st_mp-moqalqal",["Moqalqal","مقلقل"]],["New dishes","st_new-barma",["Barma","برمة"]],["New dishes","st_new-hamsa",["Hamsa","حمسة"]],["New dishes","st_new-haneeth",["Haneeth","حنيذ لحم"]],["New dishes","st_new-moqalqal",["Moqalqal","مقلقل"]],["New dishes","st_new-overview",["New on the menu","جديد المنيو"]],["New dishes","st_split-fakhara",["Fakhara","فخارة كشميري"]],["New dishes","st_split-kashmiri",["Kashmiri","دجاج كشميري"]],["New dishes","st_split-moqalqal",["Moqalqal","مقلقل"]],["New dishes","st_split-seabass",["Seabass","سي باس"]],["Starters","st_app-fries",["Fries","بطاطس"]],["Starters","st_app-grape-leaves",["Grape leaves","ورق عنب"]],["Starters","st_app-hummus",["Hummus","حمص"]],["Starters","st_app-hummus-beef",["Hummus with beef","حمص باللحمة"]],["Starters","st_app-kebbeh",["Kebbeh","كبة"]],["Starters","st_app-sambosa-cheese",["Cheese sambosa","سمبوسة جبنة"]],["Starters","st_app-sambosa-veg",["Vegetable sambosa","سمبوسة خضار"]],["Starters","st_hot-appetizers",["Hot appetizers","المقبلات الساخنة"]],["Breakfast","st_alfahsa",["Alfahsa, classic","الفحسة"]],["Breakfast","st_alfahsa-cinematic",["Alfahsa","الفحسة"]],["Breakfast","st_brk-beans",["Beans","فاصولياء"]],["Breakfast","st_brk-fahsa",["Fahsa","الفحسة"]],["Breakfast","st_brk-foul",["Foul","فول"]],["Breakfast","st_brk-hamsa",["Hamsa","حمسة"]],["Breakfast","st_brk-lahsa",["Lahsa","لحسة"]],["Breakfast","st_brk-liver",["Lamb liver","كبدة"]],["Breakfast","st_brk-salta",["Salta","سلتة"]],["Breakfast","st_brk-shakshooka",["Shakshooka","شكشوكة"]],["Breakfast","st_qul-beans",["Beans","فاصولياء"]],["Breakfast","st_qul-fahsa",["Fahsa","الفحسة"]],["Breakfast","st_qul-foul",["Foul","فول"]],["Breakfast","st_qul-hamsa",["Hamsa","حمسة"]],["Breakfast","st_qul-lahsa",["Lahsa","لحسة"]],["Breakfast","st_qul-liver",["Lamb liver","كبدة"]],["Breakfast","st_qul-salta",["Salta","سلتة"]],["Breakfast","st_qul-shakshooka",["Shakshooka","شكشوكة"]],["Salads","st_salad-arabic",["Arabic","سلطة عربية"]],["Salads","st_salad-arugula",["Arugula","سلطة جرجير"]],["Salads","st_salad-fattoush",["Fattoush","فتوش"]],["Salads","st_salad-greek",["Greek","سلطة يونانية"]],["Salads","st_salad-tabbouleh",["Tabbouleh","تبولة"]],["Salads","st_salads",["Fresh salads","السلطات"]],["Desserts","st_sweet-areeka",["Areeka","عريكة"]],["Desserts","st_sweet-banana-fatah",["Banana fatah","فتة موز"]],["Desserts","st_sweet-date-fatah",["Date fatah","فتة تمر"]],["Desserts","st_sweet-kunafa-cheese",["Kunafa cheese","كنافة جبنة"]],["Desserts","st_sweet-kunafa-cream",["Kunafa cream","كنافة قشطة"]],["Desserts","st_sweet-kunafa-nutella",["Kunafa nutella","كنافة نوتيلا"]],["Desserts","st_sweet-masoob",["Masoob","معصوب"]],["Juices","st_juice-avocado",["Avocado","أفوكادو"]],["Juices","st_juice-ayran",["Ayran","عيران"]],["Juices","st_juice-cocktail",["Cocktail","كوكتيل"]],["Juices","st_juice-crystal",["Crystal","كوكتيل كريستال"]],["Juices","st_juice-lemon-mint",["Lemon mint","ليمون نعناع"]],["Juices","st_juice-orange",["Orange","برتقال"]],["Juices","st_juice-pineapple-lemon",["Pineapple lemon","ليمون أناناس"]],["Juices","st_juice-pomegranate",["Pomegranate","رمان"]],["Juices","st_juice-watermelon",["Watermelon","بطيخ"]]];
+const MENU_ALL=[["Chicken","st_chk-mandi",["Mandi","مندي"]],["Local meat","st_dune-barma",["Barma","برمة"]],["Grills","st_fire-mixed-grill",["Mixed grill","مشاوي مشكلة"]],["Juices","st_juice-pomegranate",["Pomegranate","رمان"]],["Desserts","st_sweet-kunafa-cream",["Kunafa cream","كنافة قشطة"]],["Salads","st_salad-fattoush",["Fattoush","فتوش"]],["New dishes","st_split-kashmiri",["Kashmiri","دجاج كشميري"]],["Breakfast","st_brk-shakshooka",["Shakshooka","شكشوكة"]]];
 const STEPS = [["01",["Idea","الفكرة"],["We clarify your goal, your audience and the style.","نحدّد هدفك وجمهورك وأسلوب العمل."]],["02",["Script","السيناريو"],["I write the copy and the shot list.","أكتب النص وقائمة اللقطات."]],["03",["Production","التنفيذ"],["Editing, motion and sound to a high standard.","مونتاج وموشن وصوت بمستوى عالٍ."]],["04",["Delivery","التسليم"],["Final files, ready to publish.","ملفات نهائية جاهزة للنشر."]]];
 
 /* ====== page texts ====== */
 const UI={
  en:{n_work:"Work",n_clients:"Clients",n_services:"Services",n_biz:"AI Tools",n_contact:"Contact",whatsapp:"WhatsApp",lang:"عربي",
-  avail:"Open to full-time AI content & video roles in the UAE · Freelance welcome",hi:"Hey, I'm Hussam 👋",h1:"Hussam <i>Safar</i>",role:"AI Content Creator · AI Photography & Video Editing · Brand Identity & Menu Designer",b_view:"See my work",b_tour:"🛵 Tour my work",e_ba:"Same take",h_ba:"Before & after",p_ba:"Drag the line: on one side the raw footage, on the other my edit.",ba_before:"Before",ba_after:"After",e_full:"Full film",h_full:"50 years in one film",p_full:"The Al Satari golden-jubilee film, edited end to end. Landscape cut with English subtitles.",more:"Show all",sound:"▶ Watch with sound",
-  s1:"Videos",s2:"Designs & photos",s3:"Brands managed",s4:"Live AI products",
-  e_work:"Portfolio",h_work:"My work <i>at a glance</i>",p_work:"A short look at each thing I do. Tap any item to open it, or view the full set.",all:"View all",
+  avail:"Open to full-time AI content & video roles in the UAE · Freelance welcome",hi:"Hey, I'm Hussam 👋",h1:"Hussam <i>Safar</i>",role:"AI Video Editor & Content Creator",b_view:"See my work",b_tour:"🛵 Tour my work",e_ba:"Same take",h_ba:"Before & after",p_ba:"Drag the line: on one side the raw footage, on the other my edit.",ba_before:"Before",ba_after:"After",e_full:"Full film",h_full:"50 years in one film",p_full:"The Al Satari golden-jubilee film, edited end to end. Landscape cut with English subtitles.",more:"Show all",sound:"▶ Watch with sound",
+  s1:"Videos made",s2:"Designs & photos made",s3:"Brands managed",s4:"Live AI products",
+  e_work:"Portfolio",h_work:"My work <i>at a glance</i>",p_work:"A selection of my best work. Tap any item to open it.",all:"View all",
   e_clients:"Clients",h_clients:"Accounts I run <i>end to end</i>",p_clients:"Filming, design, editing, copywriting and publishing, all done by me.",followers:"Followers",posts:"Posts",insta:"Instagram",theirwork:"Their work",note_fol:"Follower counts as of 18 November 2026.",
   e_services:"Services",h_services:"What I <i>offer</i>",
   e_biz:"AI business developer",h_biz:"Tools I <i>built</i>",p_biz:"I find what slows a business down, then design and build the fix with AI.",wake:"Free hosting: the first opening can take up to a minute.",
   h_contact:"Let's build something <i>great</i>",p_contact:"Send me your idea and I'll come back with a plan and a quote.",email:"Email me",linkedin:"LinkedIn",cv:"Download CV",copy:"Copy email",copied:"Email copied ✓",
   hello:"Hi Hussam, I saw your portfolio and I'd like to talk about a project.",all_f:"All",videos:"videos",designs:"designs",photos:"photos",clips:"clips",items:"items"},
  ar:{n_work:"الأعمال",n_clients:"العملاء",n_services:"الخدمات",n_biz:"أدواتي",n_contact:"تواصل",whatsapp:"واتساب",lang:"EN",
-  avail:"متاح لوظائف دوام كامل بالذكاء الاصطناعي في الإمارات · وللمشاريع الحرة",hi:"أهلاً، أنا حسام 👋",h1:"Hussam <i>Safar</i>",role:"صانع محتوى بالذكاء الاصطناعي · تصوير ومونتاج فيديو · مصمم هوية ومنيوهات",more:"شوف الكل",b_view:"شاهد أعمالي",b_tour:"🛵 جولة بشغلي",e_ba:"نفس اللقطة",h_ba:"قبل وبعد",p_ba:"اسحب الخط: جهة التصوير الخام، وجهة بعد مونتاجي.",ba_before:"قبل",ba_after:"بعد",e_full:"الفيلم كامل",h_full:"خمسين عاماً بفيلم واحد",p_full:"فيلم اليوبيل الذهبي للسطري، مونتاج كامل. نسخة عرضية بترجمة إنجليزية.",sound:"▶ شاهد بالصوت",
-  s1:"فيديو",s2:"تصميم وصورة",s3:"علامات أديرها",s4:"منتجات ذكية شغّالة",
-  e_work:"معرض الأعمال",h_work:"أعمالي <i>باختصار</i>",p_work:"نبذة عن كل نوع من شغلي. اضغط على أي عمل لفتحه، أو شاهد المجموعة كاملة.",all:"عرض الكل",
+  avail:"متاح لوظائف دوام كامل بالذكاء الاصطناعي في الإمارات · وللمشاريع الحرة",hi:"أهلاً، أنا حسام 👋",h1:"Hussam <i>Safar</i>",role:"محرّر فيديو وصانع محتوى بالذكاء الاصطناعي",more:"شوف الكل",b_view:"شاهد أعمالي",b_tour:"🛵 جولة بشغلي",e_ba:"نفس اللقطة",h_ba:"قبل وبعد",p_ba:"اسحب الخط: جهة التصوير الخام، وجهة بعد مونتاجي.",ba_before:"قبل",ba_after:"بعد",e_full:"الفيلم كامل",h_full:"خمسين عاماً بفيلم واحد",p_full:"فيلم اليوبيل الذهبي للسطري، مونتاج كامل. نسخة عرضية بترجمة إنجليزية.",sound:"▶ شاهد بالصوت",
+  s1:"فيديو أنتجته",s2:"تصميم وصورة أنتجتها",s3:"علامات أديرها",s4:"منتجات ذكية شغّالة",
+  e_work:"معرض الأعمال",h_work:"أعمالي <i>باختصار</i>",p_work:"مختارات من أفضل شغلي. اضغط على أي عمل لفتحه.",all:"عرض الكل",
   e_clients:"العملاء",h_clients:"حسابات أديرها <i>من الألف إلى الياء</i>",p_clients:"التصوير والتصميم والمونتاج وكتابة المحتوى والنشر، كلها بنفسي.",followers:"متابع",posts:"منشور",insta:"إنستغرام",theirwork:"أعمالهم",note_fol:"أعداد المتابعين بتاريخ 18 نوفمبر 2026.",
   e_services:"الخدمات",h_services:"ماذا <i>أقدّم</i>",
   e_biz:"مطوّر أعمال بالذكاء الاصطناعي",h_biz:"أدوات <i>بنيتها</i>",p_biz:"أجد ما يبطّئ العمل، ثم أصمّم الحل وأبنيه بالذكاء الاصطناعي.",wake:"الاستضافة مجانية: أول فتح قد يستغرق دقيقة.",
@@ -607,20 +524,21 @@ const ICON_WA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 
 /* ---- collections ---- */
 const item=(type,src,title,sub,f,wide)=>({type,src,title,sub,f,wide,poster:type==='video'?src.replace('.mp4','.jpg'):src});
 const fromWork=w=>item(w.type,w.src,w.title,w.cat,w.cat);
-const fromClip=(p,f)=>item('video',`media/videos/${p.n}.mp4`,p.title,p.tag,f||'');
+const reel=s=>s.split(' ').map(n=>fromWork(WORKS.find(w=>w.src===`media/reels/${n}.mp4`)));
 const COLS=[
- {id:'reels',cls:'s7',n:4,ac:'255,138,61',unit:'videos',title:["Reels & ads","ريلز وإعلانات"],desc:["AI-powered editing with captions and motion graphics for restaurants, showrooms and trading.","مونتاج بالذكاء الاصطناعي مع كابشن وموشن لمطاعم ومعارض وشركات تداول."],list:WORKS.filter(w=>w.type==='video').map(fromWork),pick:[6,0,4,7]},
- {id:'designs',cls:'s5',n:3,sq:true,ac:'163,63,93',unit:'designs',title:["Social media designs","تصاميم السوشال ميديا"],desc:["Posts and offers, each in the client's own identity.","منشورات وعروض، كل عميل بهويته."],list:WORKS.filter(w=>w.type==='image').map(fromWork),pick:[1,28,0]},
- {id:'podcast',cls:'s5',n:3,ac:'63,116,214',unit:'clips',title:["Podcast","البودكاست"],desc:["Split screen, questions on screen, Arabic captions and clean sound.","تقسيم شاشة، أسئلة على الشاشة، كابشن عربي وصوت نقي."],list:PODCASTS.map(p=>fromClip(p)),pick:[5,0,7]},
- {id:'photos',cls:'s7',n:4,ac:'196,120,40',unit:'photos',title:["Food photography","تصوير الطعام"],desc:["The full Mandi Al Deera menu, shot and retouched by me.","منيو مندي الديرة كامل، صوّرته وعدّلته بنفسي."],list:PHOTOS.map(p=>item('image',`media/photos/ph${p[0]}.jpg`,[p[1],p[2]],p[3],p[3])),pick:[6,3,9,20]},
- {id:'menu',cls:'s6',n:3,ac:'178,52,82',unit:'items',title:["Menu stories","ستوريات المنيو"],desc:["A story for every dish, plus a motion version.","ستوري لكل طبق، مع نسخة موشن."],list:[item('video','media/videos/md_motion_makhmoud.mp4',["Motion version: makhmoud","نسخة الموشن: المخمود"],'Mandi Al Deera'),...MENU_ALL.map(s=>item('image',`media/menu/${s[1]}.jpg`,s[2],'Mandi Al Deera',s[0]))],pick:[0,37,96]},
- {id:'big5',cls:'s6',n:3,ac:'44,128,200',unit:'videos',title:["BIG 5 Dubai coverage","تغطية معرض BIG 5"],desc:["Event reel, factory interview and a two-part report.","ريل المعرض ومقابلة المصنع وتقرير من جزأين."],list:BIG5.map(p=>fromClip(p)),pick:[0,1,2]},
+ {id:'r_as',cls:'s12',n:4,reels:true,ac:'47,111,208',unit:'videos',title:["Al Satari videos","فيديوهات السطري"],desc:["Reels, offers and events for a building materials company since 1976.","ريلز وعروض وفعاليات لشركة مواد بناء منذ 1976."],list:reel('as_parquet as_villa3 satri_b5 as_batches as_signing as_voice as_union as_yearend'),pick:[0,1,2,3]},
+ {id:'r_fp',cls:'s12',n:4,reels:true,ac:'196,22,28',unit:'videos',title:["Factory Price videos","فيديوهات فاكتوري برايس"],desc:["Offer reels for a ceramic and porcelain showroom in Abu Dhabi.","ريلز عروض لمعرض سيراميك وبورسلان في أبوظبي."],list:reel('fp_travertine fp_offers fp_yearend fp_price fp_union_night fp_union'),pick:[0,1,2,3]},
+ {id:'r_food',cls:'s12',n:4,reels:true,ac:'163,63,93',unit:'videos',title:["Restaurant videos","فيديوهات المطاعم"],desc:["Mandi Al Deera and Al Deera Express: AI ads, pixel art and kitchen reels.","مندي الديرة والديرة إكسبريس: إعلانات ذكاء اصطناعي وبيكسل آرت وريلز من المطبخ."],list:reel('ex_intro_pixel md_monalisa md_national ex_offer119 md_grill md_eat'),pick:[0,1,2,3]},
+ {id:'r_pod',cls:'s12',n:4,reels:true,ac:'63,116,214',unit:'videos',title:["Podcasts","البودكاست"],desc:["Split screen, on-screen questions, captions and clean sound.","تقسيم شاشة وأسئلة على الشاشة وكابشن وصوت نقي."],list:reel('pod_1 pod_q pod_main sp_r1'),pick:[0,1,2,3]},
+ {id:'marble',cls:'s12',n:4,sq:true,ac:'176,160,130',unit:'designs',title:["Marble & porcelain","رخام وبورسلان"],desc:["AI-assisted designs for Al Satari and Factory Price.","تصاميم بمساعدة الذكاء الاصطناعي للسطري وفاكتوري برايس."],list:MARBLE.map(m=>item('image',`media/marble/m${String(m[0]).padStart(2,'0')}.jpg`,[m[1],m[2]],m[3],m[3])),pick:[0,2,4,5]},
+ {id:'designs',cls:'s12',n:4,sq:true,ac:'163,63,93',unit:'designs',title:["Restaurant designs","تصاميم المطاعم"],desc:["Posts and offers, each in the client's own identity.","منشورات وعروض، كل عميل بهويته."],list:WORKS.filter(w=>w.type==='image').map(fromWork),pick:[0,1,3,4]},
+ {id:'photos',cls:'s7',n:4,ac:'196,120,40',unit:'photos',title:["Food photography","تصوير الطعام"],desc:["Menu food photos, retouched and styled with AI help.","صور أطباق المنيو، معدّلة ومنسّقة بمساعدة الذكاء الاصطناعي."],list:PHOTOS.map(p=>item('image',`media/photos/ph${p[0]}.jpg`,[p[1],p[2]],p[3],p[3])),pick:[0,1,2,3]},
+ {id:'menu',cls:'s5',n:3,ac:'178,52,82',unit:'items',title:["Menu stories","ستوريات المنيو"],desc:["One sample from each menu template.","عيّنة من كل قالب بالمنيو."],list:MENU_ALL.map(s=>item('image',`media/menu/${s[1]}.jpg`,s[2],'Mandi Al Deera',s[0])),pick:[0,1,3]},
 ];
 const byId=id=>COLS.find(c=>c.id===id);
 /* everything that belongs to one client */
 function clientList(k){
- const out=[...byId('reels').list,...byId('designs').list].filter(x=>x.f===k);
- if(k==='Al Satari')out.push(...byId('podcast').list,...byId('big5').list);
+ const out=[...COLS.filter(c=>c.reels).flatMap(c=>c.list),...byId('marble').list,...byId('designs').list].filter(x=>x.f===k);
  if(k==='Mandi Al Deera')out.push(...byId('menu').list,...byId('photos').list);
  return out.map(x=>({...x,f:''}));
 }
@@ -633,9 +551,8 @@ function build(){
  $('#bio').textContent=tr(PROF.bio);
  {let i=0;const w=(s)=>[...s].map(ch=>`<span class="l" style="--i:${i++}">${ch}</span>`).join('');$('h1').innerHTML=`<b>${w('Hussam')}</b> <i>${w('Safar')}</i>`;$('h1').setAttribute('aria-label','Hussam Safar')}
  $('#band').innerHTML=[...SERVICES.map(s=>tr(s[0]))].map(s=>`<span>${s}</span><span>✦</span>`).join('').repeat(2);
- const all=COLS.flatMap(c=>c.list);
- $('#stats').innerHTML=[[all.filter(x=>x.type==='video').length,'s1'],[all.filter(x=>x.type==='image').length,'s2'],[CLIENTS.length,'s3'],[BIZ.length,'s4']].map(s=>`<div><b data-n="${s[0]}">${s[0]}</b><span>${U(s[1])}</span></div>`).join('');
- $('#cats').innerHTML=COLS.map((c,n)=>`<article class="cat ${c.cls} rv" style="--ac:${c.ac};transition-delay:${n%3*.09}s"><header><h3>${tr(c.title)}</h3><span class="cnt">${count(c)}</span></header><p>${tr(c.desc)}</p>${c.feats?`<div class="feats">${TOOLF.slice(0,5).map(f=>`<span>${tr(f)}</span>`).join('')}</div>`:''}<div class="strip ${c.n===3?'c3':''}">${c.pick.map(i=>{const x=c.list[i];return`<button class="tile ${x.type==='video'?'v':''}" data-col="${c.id}" data-i2="${i}" aria-label="${tr(x.title)}"><img src="${thumb(x.poster)}" alt="" loading="lazy" decoding="async"></button>`}).join('')}</div><button class="all" data-open="${c.id}"><span>${U('all')} (${c.list.length})</span><span class="arr">→</span></button></article>`).join('');
+  $('#stats').innerHTML=[[60,'s1'],[178,'s2'],[CLIENTS.length,'s3'],[BIZ.length,'s4']].map(s=>`<div><b data-n="${s[0]}">${s[0]}</b><span>${U(s[1])}</span></div>`).join('');
+ $('#cats').innerHTML=COLS.map((c,n)=>`<article class="cat ${c.cls} rv" style="--ac:${c.ac};transition-delay:${n%3*.09}s"><header><h3>${tr(c.title)}</h3><span class="cnt">${count(c)}</span></header><p>${tr(c.desc)}</p>${c.feats?`<div class="feats">${TOOLF.slice(0,5).map(f=>`<span>${tr(f)}</span>`).join('')}</div>`:''}<div class="strip ${c.reels?'rg':c.n===3?'c3':''}">${(c.pick||c.list.map((_,i)=>i)).map(i=>{const x=c.list[i];return`<button class="tile ${x.type==='video'?'v':''}" data-col="${c.id}" data-i2="${i}" aria-label="${tr(x.title)}"><img src="${thumb(x.poster)}" alt="" loading="lazy" decoding="async"></button>`}).join('')}</div>${c.all?'':`<button class="all" data-open="${c.id}"><span>${U('all')} (${c.list.length})</span><span class="arr">→</span></button>`}</article>`).join('');
  $('#cls').innerHTML=CLIENTS.map(c=>{const key=c.th==='as'?'Al Satari':c.name[0];return`<div class="cl rv" style="--ac:${c.ac}"><div class="av ${c.full?'':'dk'}"><img src="${c.logo}" alt="" loading="lazy"></div><h3>${tr(c.name)}</h3><div class="hd">@${c.handle}</div><div class="kind">${tr(c.kind)}</div><div class="nums"><div><b>${c.fol}</b>${U('followers')}</div><div><b>${c.posts}</b>${U('posts')}</div></div><div class="act"><button class="pill g" data-client="${key}">${U('theirwork')}</button><a class="pill" href="https://www.instagram.com/${c.handle}/" target="_blank" rel="noopener">${U('insta')} ↗</a></div></div>`}).join('');
  const IC=['📱','🎬','🎙️','🤳','✨','💡','🎨','🖼️'];
  $('#svc').innerHTML=SERVICES.map((s,i)=>`<div class="sv"><i>${IC[i]}</i><h3>${tr(s[0])}</h3><p>${tr(s[1])}</p></div>`).join('');
@@ -646,7 +563,7 @@ function build(){
  $('#links').innerHTML=`<a class="btn w wa" target="_blank" rel="noopener">${ICON_WA}${U('whatsapp')}</a><a class="btn g" href="${PROFILE.email}">${U('email')}</a><a class="btn" href="${PROFILE.linkedin}" target="_blank" rel="noopener">${U('linkedin')}</a><a class="btn" href="${PROFILE.cv}" download>${U('cv')}</a><button class="btn" id="copy">${U('copy')}</button>${PROFILE.instagram?`<a class="btn" href="${PROFILE.instagram}" target="_blank" rel="noopener">${U('insta')}</a>`:''}`;
  $$('.wa').forEach(a=>a.href=wa);
  $('#mail').textContent=mail+'  ·  +'+PROFILE.whatsapp.split('/').pop();
- $('#foot').textContent='© '+new Date().getFullYear()+' '+PROFILE.name;
+ $('#foot').innerHTML=`© ${new Date().getFullYear()} ${PROFILE.name}`;
  $$('.rv:not(.in)').forEach(el=>io.observe(el));
 }
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1900)}
@@ -657,12 +574,10 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 
 /* ---- gallery + viewer (the browser / phone Back button closes them) ---- */
 let G=null,VW=null,shown=[],depth=0,opener=[];
-/* a gallery opens on the strongest 12; these come first (file names), the rest sit behind "show all" */
-const FEAT=['fp_price', 'md33', 'st_chk-mandi', 'md_grill', 'md22', 'st_dune-mandi', 'as_spanish', 'md28', 'st_fire-mixed-grill', 'md_monalisa', 'ex_sheeba', 'st_mp-hamsa', 'ex_motion149', 'md46', 'st_app-hummus-beef', 'fp_union_night', '8', 'st_brk-salta', 'as_signing', '23', 'st_salad-fattoush', 'md_eat', 'ex149', 'st_sweet-kunafa-nutella', 'as_batches', 'md20', 'st_juice-pomegranate', 'fp_motion', 'md47', 'st_local-madfoon', 'md_union_draw', '13', 'st_fire-salmon', 'as_motion', 'mp52'],TOP=12;
-const rank=x=>{const i=FEAT.indexOf(x.src.split('/').pop().replace(/\.\w+$/,''));return i<0?999:i};
+const TOP=12;
 function lock(){const o=!!$('.ov.on');document.body.classList.toggle('lock',o);$('#fab').classList.toggle('off',o);syncHero()}
 function push(){opener.push(document.activeElement);depth++;history.pushState({d:depth},'')}
-function openGal(title,list,sq){push();G={list:list.map((x,i)=>[x,i]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(a=>a[0]),sq,f:''};$('#gal').classList.add('on');$('#gt').textContent=title;chips();grid();lock();$('#gal .x').focus()}
+function openGal(title,list,sq){push();G={list,sq,f:''};$('#gal').classList.add('on');$('#gt').textContent=title;chips();grid();lock();$('#gal .x').focus()}
 function chips(){const fs=[...new Set(G.list.map(x=>x.f).filter(Boolean))];
  $('#chips').innerHTML=fs.length>1?['',...fs].map(f=>`<button class="pill ${f===G.f?'on':''}" data-f="${f}">${f?catL(f):U('all_f')}</button>`).join(''):''}
 function grid(){const full=G.list.filter(x=>!G.f||x.f===G.f);shown=G.all||full.length<=TOP+2?full:full.slice(0,TOP);$('#gn').textContent=full.length+' '+U('items');
