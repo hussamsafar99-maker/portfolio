@@ -102,6 +102,10 @@ section{padding:52px 0;position:relative}
 .eye{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.16em;text-transform:uppercase}
 html[lang=ar] .eye{letter-spacing:0;font-size:14px}
 h2{font-size:clamp(29px,3.8vw,44px);margin-top:4px}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.cert{display:flex;flex-direction:column;gap:4px;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s}
+.cert:hover{border-color:var(--gold)}.cert b{font-size:16px}.cert span{font-size:12.5px;color:var(--mute)}.cert em{font-style:normal;font-size:13px;font-weight:700;color:var(--gold);margin-top:8px}
+html[lang=ar] .cert b,html[lang=ar] .cert span{text-align:right}
 .head p{color:var(--mute);max-width:420px}
 .rv{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
 .rv.in{opacity:1;transform:none}
@@ -354,6 +358,15 @@ footer a{color:inherit;text-decoration:underline}
  <div class="projs rv" id="projs"></div>
 </div></section>
 
+<section id="certs"><div class="wrap">
+ <div class="head rv"><div><div class="eye" data-i="e_certs"></div><h2 data-i="h_certs"></h2></div></div>
+ <div class="certs rv">
+  <a class="cert" target="_blank" rel="noopener" href="https://academy.claude.com/verify/1a3d8d8942e3611a5b4c4af3866730da"><b dir="ltr">AI Fluency for Creative Work</b><span dir="ltr">Claude Academy · Dec 2026</span><em data-i="verify"></em></a>
+  <a class="cert" target="_blank" rel="noopener" href="https://academy.claude.com/verify/fabba5f599e93511c1a838658effb956"><b dir="ltr">Claude 101</b><span dir="ltr">Claude Academy · Dec 2026</span><em data-i="verify"></em></a>
+  <a class="cert" target="_blank" rel="noopener" href="https://academy.claude.com/verify/a4bdb1d661bde1cc2166e668a41fd4ab"><b dir="ltr">Claude Code 101</b><span dir="ltr">Claude Academy · Dec 2026</span><em data-i="verify"></em></a>
+ </div>
+</div></section>
+
 <section id="contact"><div class="wrap"><div class="box rv">
  <h2 data-i="h_contact"></h2><p data-i="p_contact"></p>
  <div class="btns" id="links"></div>
@@ -496,6 +509,7 @@ const UI={
   s1:"Videos made",s2:"Designs & photos made",s3:"Brands managed",s4:"Live AI products",
   e_work:"Portfolio",h_work:"My work <i>at a glance</i>",p_work:"A selection of my best work. Tap any item to open it.",all:"View all",
   e_clients:"Clients",h_clients:"Accounts I run <i>end to end</i>",p_clients:"Filming, design, editing, copywriting and publishing, all done by me.",followers:"Followers",posts:"Posts",insta:"Instagram",theirwork:"Their work",note_fol:"Follower counts as of 18 November 2026.",
+  e_certs:"Certificates",h_certs:"Courses I <i>completed</i>",verify:"Verify ↗",
   e_services:"Services",h_services:"What I <i>offer</i>",
   e_biz:"AI business developer",h_biz:"Tools I <i>built</i>",p_biz:"I find what slows a business down, then design and build the fix with AI.",wake:"Free hosting: the first opening can take up to a minute.",
   h_contact:"Let's build something <i>great</i>",p_contact:"Send me your idea and I'll come back with a plan and a quote.",email:"Email me",linkedin:"LinkedIn",cv:"Download CV",copy:"Copy email",copied:"Email copied ✓",
@@ -505,6 +519,7 @@ const UI={
   s1:"فيديو أنتجته",s2:"تصميم وصورة أنتجتها",s3:"علامات أديرها",s4:"منتجات ذكية شغّالة",
   e_work:"معرض الأعمال",h_work:"أعمالي <i>باختصار</i>",p_work:"مختارات من أفضل شغلي. اضغط على أي عمل لفتحه.",all:"عرض الكل",
   e_clients:"العملاء",h_clients:"حسابات أديرها <i>من الألف إلى الياء</i>",p_clients:"التصوير والتصميم والمونتاج وكتابة المحتوى والنشر، كلها بنفسي.",followers:"متابع",posts:"منشور",insta:"إنستغرام",theirwork:"أعمالهم",note_fol:"أعداد المتابعين بتاريخ 18 نوفمبر 2026.",
+  e_certs:"الشهادات",h_certs:"دورات <i>أتممتها</i>",verify:"تحقّق ↗",
   e_services:"الخدمات",h_services:"ماذا <i>أقدّم</i>",
   e_biz:"مطوّر أعمال بالذكاء الاصطناعي",h_biz:"أدوات <i>بنيتها</i>",p_biz:"أجد ما يبطّئ العمل، ثم أصمّم الحل وأبنيه بالذكاء الاصطناعي.",wake:"الاستضافة مجانية: أول فتح قد يستغرق دقيقة.",
   h_contact:"لنصنع شيئاً <i>مميزاً</i>",p_contact:"أرسل لي فكرتك وأعود إليك بخطة وعرض سعر.",email:"راسلني بالبريد",linkedin:"لينكدإن",cv:"حمّل السيرة الذاتية",copy:"انسخ البريد",copied:"تم نسخ البريد ✓",
